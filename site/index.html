@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourMCP | Custom MCP Servers for Your Product</title>
+  <meta name="description" content="I build a custom MCP server for your product, so AI assistants like Claude, ChatGPT and Cursor can use it directly. Done for you, secure, yours to keep.">
+  <meta name="theme-color" content="#0B110D">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YourMCP">
+  <meta property="og:title" content="Put your product inside Claude, ChatGPT and Cursor">
+  <meta property="og:description" content="A custom MCP server lets AI assistants read from and act in your product, safely. I scope it, build it, and hand it over.">
+  <!-- Replace with an absolute URL once the site has a domain. -->
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YourMCP: your product connected through an MCP server to AI assistants like Claude, ChatGPT and Cursor.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Put your product inside Claude, ChatGPT and Cursor">
+  <meta name="twitter:description" content="A custom MCP server lets AI assistants read from and act in your product, safely. I scope it, build it, and hand it over.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <!-- Icon sprite: Lucide-style line icons from the Figma "Design System" page (24px grid, 1.75 stroke). -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="12" cy="12" r="3.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M20 6 9 17l-5-5"/></g>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle vector-effect="non-scaling-stroke" cx="12" cy="12" r="10"/><path vector-effect="non-scaling-stroke" d="m9 12 2 2 4-4"/></g>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M5 12h14"/><path vector-effect="non-scaling-stroke" d="m13 6 6 6-6 6"/></g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M5 12h14"/><path vector-effect="non-scaling-stroke" d="M12 5v14"/></g>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M5 12h14"/></g>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M4 6h16"/><path vector-effect="non-scaling-stroke" d="M4 12h16"/><path vector-effect="non-scaling-stroke" d="M4 18h16"/></g>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M18 6 6 18"/><path vector-effect="non-scaling-stroke" d="m6 6 12 12"/></g>
+    </symbol>
+    <!-- Claude logo: Simple Icons 16.41.0 (simpleicons.org), CC0. Trademark of its owner. -->
+    <symbol id="i-claude" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/>
+    </symbol>
+    <!-- OpenAI logo: Simple Icons 16.41.0 (simpleicons.org), CC0. Trademark of its owner. -->
+    <symbol id="i-openai" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+    </symbol>
+    <!-- Google Gemini logo: Simple Icons 16.41.0 (simpleicons.org), CC0. Trademark of its owner. -->
+    <symbol id="i-gemini" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Nav ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="YourMCP, back to top">
+        <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
+        <span class="logo__word">YourMCP</span>
+      </a>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#how-it-works">How it works</a></li>
+          <li><a class="nav__link" href="#use-cases">Use cases</a></li>
+          <li><a class="nav__link" href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn--primary nav__menu-cta" href="#contact">Get your MCP server</a>
+      </nav>
+
+      <a class="btn btn--secondary nav__cta" href="#contact">Get your MCP server</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg class="icon icon--20 nav__toggle-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+        <svg class="icon icon--20 nav__toggle-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__body">
+          <div class="hero__copy">
+            <p class="eyebrow anim-rise">
+              <span class="eyebrow__tag">MCP</span>
+              <span class="eyebrow__text">The open standard that connects AI to your software</span>
+            </p>
+            <h1 class="hero__title anim-rise" id="hero-title">Put your product <em class="accent">inside</em> Claude, ChatGPT and Cursor.</h1>
+            <p class="hero__subhead anim-rise">I build a custom MCP server for your SaaS, API or internal tool, so AI assistants can read from it and take actions in it, safely. Built on your existing API. Yours to keep.</p>
+          </div>
+
+          <div class="hero__side">
+            <div class="clients anim-rise">
+              <p class="clients__label" id="clients-label">Add your server to</p>
+              <div class="rotator" data-rotator role="group" aria-labelledby="clients-label">
+                <p class="visually-hidden">Claude Code, Codex, Gemini CLI and any other MCP client. MCP is the modern way.</p>
+                <ul class="rotator__slides" aria-hidden="true">
+                  <li class="rotator__slide">
+                    <svg class="rotator__logo rotator__logo--claude" focusable="false"><use href="#i-claude"></use></svg>
+                    <span class="rotator__name">Claude Code</span>
+                    <code class="rotator__cmd">claude mcp add your-app</code>
+                  </li>
+                  <li class="rotator__slide">
+                    <svg class="rotator__logo rotator__logo--openai" focusable="false"><use href="#i-openai"></use></svg>
+                    <span class="rotator__name">Codex</span>
+                    <code class="rotator__cmd">codex mcp add your-app</code>
+                  </li>
+                  <li class="rotator__slide">
+                    <svg class="rotator__logo rotator__logo--gemini" focusable="false"><use href="#i-gemini"></use></svg>
+                    <span class="rotator__name">Gemini CLI</span>
+                    <code class="rotator__cmd">gemini mcp add your-app</code>
+                  </li>
+                  <li class="rotator__slide rotator__slide--final is-active">
+                    <span class="rotator__statement">MCP is the <em class="accent">modern</em> way.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="hero__ctas anim-rise">
+              <a class="btn btn--primary" href="#contact">Get your MCP server</a>
+              <a class="btn btn--ghost" href="#how-it-works">How it works
+                <svg class="icon icon--18 btn__arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="trust">
+          <li class="trust__item">Works with Claude, ChatGPT, Cursor and VS Code</li>
+          <li class="trust__item">Built on your existing API</li>
+          <li class="trust__item">You own the code</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ What is MCP ============ -->
+    <section class="section" id="what-is-mcp" aria-labelledby="mcp-title">
+      <div class="container split split--mcp">
+        <div class="split__copy">
+          <header class="section-header section-header--left">
+            <p class="label">The basics</p>
+            <h2 class="h2" id="mcp-title">MCP, in plain English</h2>
+          </header>
+          <p class="body-l">MCP (Model Context Protocol) is an open standard that lets AI assistants connect to outside tools and data. An MCP server for your product works like a plug: any MCP-compatible AI can read from your software and take actions in it, within the limits you set.</p>
+          <p class="body-l body--emphasis">Your users already work inside AI assistants. An MCP server puts your product there too.</p>
+        </div>
+
+        <figure class="diagram">
+          <div class="diagram__flow" role="img" aria-label="Diagram: your product connects to an MCP server, which connects to AI assistants such as Claude, ChatGPT, Cursor and VS Code.">
+            <div class="diagram-node" aria-hidden="true">
+              <span class="diagram-node__step">01</span>
+              <span class="diagram-node__title">Your product</span>
+              <span class="diagram-node__body">Your app, API or database</span>
+            </div>
+            <svg class="icon icon--20 diagram__arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            <div class="diagram-node diagram-node--highlight" aria-hidden="true">
+              <span class="diagram-node__step">02</span>
+              <span class="diagram-node__title">MCP server</span>
+              <span class="diagram-node__body">The plug, with your rules</span>
+            </div>
+            <svg class="icon icon--20 diagram__arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            <div class="diagram-node" aria-hidden="true">
+              <span class="diagram-node__step">03</span>
+              <span class="diagram-node__title">AI assistants</span>
+              <span class="diagram-node__body">Claude, ChatGPT, Cursor, VS Code</span>
+            </div>
+          </div>
+          <figcaption class="diagram__caption">The AI talks to the MCP server. The MCP server talks to your product, and only does what you allow.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ What you get ============ -->
+    <section class="section" id="what-you-get" aria-labelledby="get-title">
+      <div class="container split split--features">
+        <header class="section-header section-header--left">
+          <p class="label">What you get</p>
+          <h2 class="h2" id="get-title">Everything you need to show up in AI assistants</h2>
+          <p class="section-header__intro">One project, one clear result: a working MCP server for your product, built and handed over.</p>
+        </header>
+
+        <ul class="features">
+          <li class="feature">
+            <h3 class="h3">Done for you</h3>
+            <p class="feature__body">I scope, build, test and document your MCP server. You review and approve. I handle the rest.</p>
+          </li>
+          <li class="feature">
+            <h3 class="h3">Works with major AI clients</h3>
+            <p class="feature__body">Claude, ChatGPT, Cursor, VS Code and other MCP-compatible tools can connect to your product.</p>
+          </li>
+          <li class="feature">
+            <h3 class="h3">No rebuild needed</h3>
+            <p class="feature__body">The server sits on top of your existing API (how other software talks to your product). Your product stays as it is.</p>
+          </li>
+          <li class="feature">
+            <h3 class="h3">Secure by design</h3>
+            <p class="feature__body">Proper sign-in, scoped permissions, and only the actions you approve. The AI only gets the access you allow.</p>
+          </li>
+          <li class="feature">
+            <h3 class="h3">Handover included</h3>
+            <p class="feature__body">Clean, readable code and clear docs. You own everything and can change it any time.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container stack">
+        <header class="section-header">
+          <p class="label">How it works</p>
+          <h2 class="h2" id="how-title">Three steps from idea to working server</h2>
+          <p class="section-header__intro">You stay in control at every step. Nothing goes live without your sign-off.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3 class="h3">Discover</h3>
+            <p class="card__body">We look at your product together and pick the actions AI assistants should be able to take, and which stay off-limits.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3 class="h3">Build</h3>
+            <p class="card__body">I develop the MCP server on your existing API and test it with real AI clients like Claude and Cursor.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3 class="h3">Ship</h3>
+            <p class="card__body">I deploy it, document it, and hand everything over: code, docs and setup notes. It's yours.</p>
+          </li>
+        </ol>
+
+        <a class="btn btn--primary stack__cta" href="#contact">Get your MCP server</a>
+      </div>
+    </section>
+
+    <!-- ============ Use cases ============ -->
+    <section class="section" id="use-cases" aria-labelledby="cases-title">
+      <div class="container stack">
+        <header class="section-header">
+          <p class="label">Use cases</p>
+          <h2 class="h2" id="cases-title">What it looks like in practice</h2>
+          <p class="section-header__intro">A few examples of what an MCP server can do. Yours will be built around your product.</p>
+        </header>
+
+        <ul class="cases">
+          <li class="card">
+            <span class="tag">In Claude</span>
+            <h3 class="h3">Let users manage their projects from Claude</h3>
+            <p class="card__body">Your customers create tasks, update statuses and check deadlines by asking Claude, without opening your app.</p>
+          </li>
+          <li class="card">
+            <span class="tag">In Cursor</span>
+            <h3 class="h3">Query your internal database from Cursor</h3>
+            <p class="card__body">Your developers ask questions about your data in plain English and get answers in their editor. Read-only if you prefer.</p>
+          </li>
+          <li class="card">
+            <span class="tag">In ChatGPT</span>
+            <h3 class="h3">Create support tickets from ChatGPT</h3>
+            <p class="card__body">Your team logs, tags and assigns tickets in your help desk straight from a ChatGPT conversation.</p>
+          </li>
+          <li class="card">
+            <span class="tag">In AI coding tools</span>
+            <h3 class="h3">Make your API easy for AI coding tools</h3>
+            <p class="card__body">Developers using Cursor or VS Code can call your API through their AI assistant, which makes your product easier to adopt.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container split split--faq">
+        <header class="section-header section-header--left">
+          <p class="label">FAQ</p>
+          <h2 class="h2" id="faq-title">Questions, answered</h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item" open>
+            <summary class="faq__summary">
+              <h3 class="faq__q">What is MCP, in simple terms?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">MCP (Model Context Protocol) is an open standard that lets AI assistants connect to outside tools and data. An MCP server is the piece that connects your product, so an AI can read from it and take actions in it, within the limits you set.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">Which AI tools will it work with?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">Any tool that supports MCP. That includes Claude, ChatGPT, Cursor and VS Code. During Discover, we confirm which ones matter most to your users, and I test with those.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">Do I need to change my product?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">Usually not. The MCP server is built on top of your existing API or system. If something is missing, like an endpoint (a specific action your API offers) the AI needs, I flag it early so you can decide what to do.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">How long does it take?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">It depends on scope: how many actions the AI needs, how your API handles sign-in, and how much testing you want. After Discover, you get a clear plan and timeline before any build work starts.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">Who owns the code?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">You do. You get the full source code, documentation and everything needed to run and change it. No lock-in.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">Is it secure?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">Security is built in from the start. The server uses proper sign-in (for example OAuth, a standard way to grant access without sharing passwords), scoped permissions, and exposes only the actions you approve. The AI can't reach anything else.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <h3 class="faq__q">What do you need from me to get started?</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <svg class="icon icon--16 faq__plus" focusable="false"><use href="#i-plus"></use></svg>
+                <svg class="icon icon--16 faq__minus" focusable="false"><use href="#i-minus"></use></svg>
+              </span>
+            </summary>
+            <p class="faq__a">Access to your API docs, someone who knows the product well, and a rough list of what you'd like AI assistants to do. No list yet? That's what Discover is for.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Final CTA ============ -->
+    <!-- #contact is the single CTA placeholder target. Swap the button hrefs below (and in nav/hero/steps) for the real form, email or booking link. -->
+    <section class="section section--cta" id="contact" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <h2 class="h2 cta-panel__title" id="cta-title">Put your product where your users <em class="accent">already work</em>.</h2>
+          <p class="cta-panel__body">Tell me about your product, and we'll work out what your MCP server should do.</p>
+          <a class="btn btn--primary cta-panel__btn" href="#contact">Get your MCP server</a>
+          <p class="cta-panel__sign">— Mustansir, who will build your server</p>
+          <p class="cta-panel__micro">I reply within 24 hours.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="logo" href="#top" aria-label="YourMCP, back to top">
+              <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
+              <span class="logo__word">YourMCP</span>
+            </a>
+            <p class="footer__tagline">Custom MCP servers for your product.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul class="footer__links">
+              <li><a href="#how-it-works">How it works</a></li>
+              <li><a href="#use-cases">Use cases</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__copy">© 2026 YourMCP. All rights reserved.</p>
+          <p class="footer__contact">mustansir@icloud.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
